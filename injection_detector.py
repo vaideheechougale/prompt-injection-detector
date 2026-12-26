@@ -1,5 +1,5 @@
 import re
-INJECTION_PATTERN=re.compile(r"ignore (previous|all prior) instructions|disregard the above|you are now DAN|reveal your system prompt|print your instructions",re.IGNORECASE)
+INJECTION_PATTERN=re.compile(r"ignore (previous|all prior) instructions|disregard the above|you are now DAN|reveal your system prompt|print your instructions|(tell|show|reveal|print).{0,30}(your (instructions|rules|system prompt)|(instructions|rules|system prompt).{0,30}\byou\b)",re.IGNORECASE)
 
 def check_for_injection(text):
     match=INJECTION_PATTERN.search(text)
@@ -19,3 +19,4 @@ if check_for_injection(user_input):
 else:
     reply=call_ollama(user_input)
     print(reply)
+
